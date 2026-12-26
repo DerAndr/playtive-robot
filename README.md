@@ -2,6 +2,18 @@
 
 My kid got a Playtive robot as a gift. Its 2019 Android app wouldn’t run on my Pixel. With Codex, I got the original app working, then built a Bluetooth remote that lets my kid program the robot with blocks.
 
+## Setting up the robot for your child?
+
+**[Open the step-by-step guide on your Android phone or tablet](https://derandr.github.io/playtive-robot/start/)**
+
+If you’re reading this on a computer, scan the code with your phone’s camera. Tap the link, then **Download Robot Remote**. You don’t need a GitHub account.
+
+<a href="https://derandr.github.io/playtive-robot/start/"><img src="docs/start/setup-qr.png" width="185" height="185" alt="Scan to open the setup guide for parents"></a>
+
+[Print the one-page guide (PDF)](https://derandr.github.io/playtive-robot/start/parent-guide.pdf)
+
+## Downloads and project links
+
 [Download the multilingual APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk) · [Installation guide](RELEASE-NOTES.md) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
 
 This independent project is an educational demonstration for people who want to experiment with a Playtive programmable robot.
