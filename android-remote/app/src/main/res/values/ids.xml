@@ -1,4 +1,5 @@
 <resources>
+    <item type="id" name="language" />
     <item type="id" name="connect" />
     <item type="id" name="connection_status" />
     <item type="id" name="forward" />
@@ -20,6 +21,20 @@
     <item type="id" name="manual_tab" />
     <item type="id" name="program_tab" />
     <item type="id" name="face_tab" />
+    <item type="id" name="voice_tab" />
+    <item type="id" name="dance_tab" />
+    <item type="id" name="dance_disco" />
+    <item type="id" name="dance_march" />
+    <item type="id" name="dance_waltz" />
+    <item type="id" name="dance_music" />
+    <item type="id" name="dance_preview" />
+    <item type="id" name="dance_run" />
+    <item type="id" name="voice_hello" />
+    <item type="id" name="voice_play" />
+    <item type="id" name="voice_story" />
+    <item type="id" name="voice_ready" />
+    <item type="id" name="voice_well_done" />
+    <item type="id" name="voice_goodbye" />
     <item type="id" name="face_preview" />
     <item type="id" name="face_show" />
     <item type="id" name="face_add" />

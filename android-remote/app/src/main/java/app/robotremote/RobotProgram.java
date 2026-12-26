@@ -1,6 +1,7 @@
 package app.robotremote;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -68,7 +69,7 @@ final class RobotProgram {
         }
         blocks.add(new Step(Action.OPEN, 600));
         blocks.add(new Step(Action.CLOSE, 600));
-        return List.copyOf(blocks);
+        return Collections.unmodifiableList(blocks);
     }
 
     static int dropIndex(int source, int target, boolean after) {

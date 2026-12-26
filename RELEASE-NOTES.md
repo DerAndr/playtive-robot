@@ -1,29 +1,27 @@
-# Robot Remote 1.11 · English edition
+# Robot Remote 1.13
 
-[Download the signed APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.11/Playtive-Robot-Remote-1.11-English.apk) · [Release files and SHA-256 checksum](https://github.com/DerAndr/playtive-robot/releases/tag/v1.11)
+[Download the signed APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk) · [SHA-256 checksum](https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk.sha256)
 
-You’ll need Android 12 (API 31) or later and Bluetooth Low Energy. The phone controls the robot directly. The optional [camera experiment](README.md#build-the-remote-and-repeat-the-camera-experiment) uses separate debug builds and a computer.
+One APK includes English, German and Russian. Tap the globe in the top right to change the language. The app remembers your choice.
 
-## Install on Android
+## Install on a phone or tablet
 
-1. Download `Playtive-Robot-Remote-1.11-English.apk` on your phone. You can also find it under **Assets** on the release page.
-2. Open the APK and follow the Android installer and Play Protect prompts. Android may ask for permission to install apps from your browser or file manager.
-3. Switch the robot to **B**. Open **Robot Remote**, tap **Connect** and grant **Nearby devices** access when prompted.
+1. Use Android 11 or later with Bluetooth Low Energy. Download and open `Playtive-Robot-Remote-1.13.apk`. Follow the Android installer prompts.
+2. Set the robot’s switch to **B**. Open the remote and tap **Connect**.
+3. On Android 12 or later, allow access to nearby devices. On Android 11, turn on Location and allow location access while using the app so Bluetooth can find the robot. The app does not read coordinates.
 
-The release package is `io.github.derandr.playtiverobot`. It can sit alongside the original Playtive app and the development builds.
+The package ID is `io.github.derandr.playtiverobot`. Version 1.13 uses the same signing certificate as 1.11.
 
-## Try a program
+## Voice and dance
 
-Open **Program** and select **A Question and a Bow** to see how the 21 blocks fit together. Change a duration or reorder the moves. When the robot has room to move, tap **Run**.
+**Voice** plays six short phrases in the selected language. Tap a phrase again to stop it. **Dance** offers Robot Disco, Toy Parade and Space Waltz. Press **Listen** to hear a track without connecting the robot. Both features play audio on the phone or tablet and work offline.
 
-## Installation test
+To start a dance, connect the robot and place it on the floor with space to move. Choose a dance and tap **Dance**. The music switch controls the soundtrack during the dance. **Stop** ends the movement and music together. The editable **A Question and a Bow** sequence is still available in **Program**.
 
-I downloaded the signed APK in Chrome and installed it on a Pixel 9 Pro XL running Android 17. The installed APK matched the release checksum. I verified that the English interface opened and loaded the dance preset. This check covered installation and the editor only.
+## Verification and build
 
-Android developer verification requirements vary by device and region. See the [Android developer verification guide](https://developer.android.com/developer-verification).
+The signed APK was installed on a Fire HD 8 running Fire OS 8. Checks covered language switching, spoken greetings, program localization and language persistence after restarting. Dance timing and stop behavior were checked with simulated robot output. Physical movement was not verified for this release.
 
-## Build from source
-
-With JDK 17 and Android SDK 36 installed, run `./gradlew :app:assembleRelease` from `android-remote`. The published APK is signed separately with the project’s release key.
+Build with JDK 17 and Android SDK 36 by running `./gradlew :app:assembleRelease` from `android-remote`. The published APK is signed separately with the project’s release key. The [camera experiment](https://github.com/DerAndr/playtive-robot#build-the-remote-and-repeat-the-camera-experiment) uses separate debug builds.
 
 This independent app is an educational demonstration for people experimenting with the Playtive programmable robot.

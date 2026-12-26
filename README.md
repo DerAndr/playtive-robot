@@ -2,18 +2,20 @@
 
 My kid got a Playtive robot as a gift. Its 2019 Android app wouldn’t run on my Pixel. With Codex, I got the original app working, then built a Bluetooth remote that lets my kid program the robot with blocks.
 
-[Download the English APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.11/Playtive-Robot-Remote-1.11-English.apk) · [Installation guide](RELEASE-NOTES.md) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
+[Download the multilingual APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk) · [Installation guide](RELEASE-NOTES.md) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
 
 This independent project is an educational demonstration for people who want to experiment with a Playtive programmable robot.
 
 ## Try the remote
 
-You’ll need an Android phone running Android 12 or later with Bluetooth Low Energy. The phone handles everyday control on its own.
+Use a phone or tablet with Android 11 or later and Bluetooth Low Energy. Tap the globe to switch between English, Deutsch and Русский. The interface and spoken phrases change together, and the app remembers your choice.
 
 1. Install the signed APK and set the robot’s switch to **B**.
-2. Open **Robot Remote**, tap **Connect** and allow access to nearby devices. The robot advertises as `BLE_ROBOT`.
+2. Open **Robot Remote**, tap **Connect** and allow access to nearby devices. On Android 11, allow location access while using the app for Bluetooth scanning. The robot advertises as `BLE_ROBOT`.
 3. On **Remote**, drive the robot, open its arms or raise its torso. On **Face**, choose an LED expression.
 4. On **Program**, add blocks, drag them into order and tap **Run**. Start with **Circle & Arms** or **A Question and a Bow**.
+5. Tap **Voice** to play one of six greetings and prompts through the device speaker. Tap again to stop.
+6. In **Dance**, choose **Robot Disco**, **Toy Parade** or **Space Waltz**. Tap **Listen** to preview the music offline. Give the robot room on the floor, then tap **Dance**. **Stop** ends both the movement and the music.
 
 The [dance](https://derandr.github.io/playtive-robot/#dance) started with a question. If GPT had this robot’s body and could communicate only through dance, how would it show another species who it was? The robot looks around, comes closer, backs up a little and bows. You can edit all [21 blocks](docs/assets/dance-commands.json). The preset runs at speed 2 for 18.6 seconds using fixed timings.
 

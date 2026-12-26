@@ -2,8 +2,6 @@ package app.robotremote;
 
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
@@ -23,7 +21,6 @@ import org.json.JSONException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static app.robotremote.MainActivity.*;
@@ -47,8 +44,7 @@ final class ProgramEditor extends LinearLayout implements ProgramPlayback.Listen
 
     private final MainActivity host;
     private final SharedPreferences preferences;
-    private final Resources englishResources;
-    private final NumberFormat secondsFormat = NumberFormat.getNumberInstance(Locale.ENGLISH);
+    private final NumberFormat secondsFormat;
     private final List<Step> steps = new ArrayList<>();
     private final List<LinearLayout> tiles = new ArrayList<>();
     private final List<Button> tileButtons = new ArrayList<>();
@@ -75,9 +71,7 @@ final class ProgramEditor extends LinearLayout implements ProgramPlayback.Listen
         this.host = host;
         this.preferences = preferences;
         setOrientation(VERTICAL);
-        Configuration english = new Configuration(getResources().getConfiguration());
-        english.setLocale(Locale.ENGLISH);
-        englishResources = host.createConfigurationContext(english).getResources();
+        secondsFormat = NumberFormat.getNumberInstance(getResources().getConfiguration().getLocales().get(0));
         secondsFormat.setMaximumFractionDigits(2);
         fastMode = preferences.getBoolean(SAVED_SPEED, false);
         load();
@@ -143,7 +137,7 @@ final class ProgramEditor extends LinearLayout implements ProgramPlayback.Listen
     }
 
     List<Step> steps() {
-        return List.copyOf(steps);
+        return new ArrayList<>(steps);
     }
 
     boolean fastMode() {
@@ -238,7 +232,7 @@ final class ProgramEditor extends LinearLayout implements ProgramPlayback.Listen
             host.addBlock(stack, blockTile(index), index == 0 ? 0 : 6);
         }
         int total = steps.stream().mapToInt(Step::durationMs).sum();
-        String count = englishResources.getQuantityString(R.plurals.program_block_count, steps.size(), steps.size());
+        String count = getResources().getQuantityString(R.plurals.program_block_count, steps.size(), steps.size());
         summary.setText(getString(R.string.program_summary, count, duration(total)));
         summary.setVisibility(steps.isEmpty() ? GONE : VISIBLE);
         reorderHint.setVisibility(steps.size() > 1 ? VISIBLE : GONE);
@@ -494,7 +488,7 @@ final class ProgramEditor extends LinearLayout implements ProgramPlayback.Listen
     }
 
     private String getString(int resource, Object... args) {
-        return englishResources.getString(resource, args);
+        return getResources().getString(resource, args);
     }
 
     private static int color(Action action) {

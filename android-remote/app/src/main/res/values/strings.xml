@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Robot Remote</string>
     <string name="idle">Robot disconnected</string>
@@ -12,7 +11,7 @@
     <string name="connecting_detail">Checking the control channel.</string>
     <string name="connected_detail">%1$s · Bluetooth LE</string>
     <string name="disconnecting_detail">Sending a stop command.</string>
-    <string name="robot_not_found">Robot not found. Check mode B and move your phone closer.</string>
+    <string name="robot_not_found">Check that the switch is set to B and move closer to the robot.</string>
     <string name="connection_timeout">The robot did not respond in time. Try again.</string>
     <string name="connection_failed">Could not open the control channel. Close other remotes and try again.</string>
     <string name="connection_lost">The link was lost. Reconnect the robot to continue.</string>
@@ -20,7 +19,10 @@
     <string name="scan_failed">Could not start scanning. Check Bluetooth and permissions.</string>
     <string name="unsupported_robot">The robot did not offer a compatible control channel.</string>
     <string name="bluetooth_off">Turn on Bluetooth.</string>
-    <string name="bluetooth_unavailable">This phone has no Bluetooth support.</string>
+    <string name="bluetooth_unavailable">Bluetooth is unavailable on this device.</string>
+    <string name="location_required">Android needs location permission to find the robot over Bluetooth. The remote does not read your coordinates.</string>
+    <string name="location_settings">Allow location access in the app settings to find the robot over Bluetooth.</string>
+    <string name="location_off">Turn on Location in device settings to find the robot over Bluetooth.</string>
     <string name="permission_required">Allow nearby devices to find the robot.</string>
     <string name="permission_settings">Allow nearby devices in the app settings.</string>
     <string name="connect">Connect</string>
@@ -42,7 +44,7 @@
     <string name="reverse_left">Reverse left</string>
     <string name="reverse_right">Reverse right</string>
     <string name="stop">Stop</string>
-    <string name="hold_hint">Hold a button to move. Diagonal commands start with a turn.</string>
+    <string name="hold_hint">Hold an arrow to move. Let go to stop.</string>
     <string name="arms_and_body">Arms and torso</string>
     <string name="open_arms">Open arms</string>
     <string name="close_arms">Close arms</string>
@@ -52,6 +54,26 @@
     <string name="manual_tab">Remote</string>
     <string name="program_tab">Program</string>
     <string name="face_tab">Face</string>
+    <string name="voice_tab">Voice</string>
+    <string name="dance_tab">Dance</string>
+    <string name="dance_disco">Robot Disco</string>
+    <string name="dance_march">Toy Parade</string>
+    <string name="dance_waltz">Space Waltz</string>
+    <string name="dance_music">Dance with music</string>
+    <string name="dance_preview">Listen</string>
+    <string name="dance_run">Dance</string>
+    <string name="dance_hint">Put the robot on the floor and give it room to move.</string>
+    <string name="dance_offline">You can listen to the music. Connect the robot to dance.</string>
+    <string name="dance_playing">I’m dancing! Tap Stop to stop me.</string>
+    <string name="music_error">Could not play the music.</string>
+    <string name="voice_hint">Tap a phrase to hear it. Tap it again to stop.</string>
+    <string name="voice_error">Could not play the phrase.</string>
+    <string name="voice_hello">Hi, buddy!</string>
+    <string name="voice_play">Let’s play!</string>
+    <string name="voice_story">Tell me a story!</string>
+    <string name="voice_ready">I’m ready to go!</string>
+    <string name="voice_well_done">Great job, buddy!</string>
+    <string name="voice_goodbye">See you soon, buddy!</string>
     <string name="face_surprised">Surprised</string>
     <string name="face_smile">Smile</string>
     <string name="face_amused">Amused</string>
@@ -92,6 +114,7 @@
     <string name="program_interrupted">Connection lost. Program stopped.</string>
     <string name="program_summary">%1$s · %2$s</string>
     <string name="seconds">%1$s s</string>
+    <string name="language">Language</string>
     <plurals name="program_block_count">
         <item quantity="one">%d block</item>
         <item quantity="other">%d blocks</item>

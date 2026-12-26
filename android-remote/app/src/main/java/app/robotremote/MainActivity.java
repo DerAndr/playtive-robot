@@ -4,20 +4,26 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.location.LocationManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -27,6 +33,7 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -34,13 +41,14 @@ import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 
 public final class MainActivity extends Activity {
     private enum Screen {
-        REMOTE, PROGRAM, FACE;
+        REMOTE, PROGRAM, FACE, VOICE, DANCE;
 
         static Screen restore(String name) {
             for (Screen screen : values()) {
@@ -62,6 +70,10 @@ public final class MainActivity extends Activity {
 
     private static final int PERMISSION_REQUEST = 40;
     private static final int BLUETOOTH_REQUEST = 41;
+    private static final boolean LEGACY_SCAN = Build.VERSION.SDK_INT < Build.VERSION_CODES.S;
+    private static final String[] SCAN_PERMISSIONS = LEGACY_SCAN
+            ? new String[] { Manifest.permission.ACCESS_FINE_LOCATION }
+            : new String[] { Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT };
     private static final long ARM_BODY_HOLD_LIMIT_MS = 3_000;
     private static final long ACCESSIBILITY_PRESS_MS = 350;
     private static final long ACCESSIBILITY_DIAGONAL_PRESS_MS = 900;
@@ -70,6 +82,9 @@ public final class MainActivity extends Activity {
     private static final String MANUAL_FACE = "manual_face";
     private static final String PERMISSION_ASKED = "permission_asked";
     private static final String SCREEN = "selected_screen";
+    private static final String LANGUAGE = "language";
+    private static final List<String> LANGUAGES = List.of("en", "de", "ru");
+    private String language;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final List<Button> motorButtons = new ArrayList<>();
@@ -80,12 +95,16 @@ public final class MainActivity extends Activity {
     private ProgramPlayback playback;
     private ProgramEditor programEditor;
     private FaceEditor faceEditor;
+    private VoicePanel voicePanel;
+    private DancePanel dancePanel;
     private RobotConnection.State state = RobotConnection.State.IDLE;
     private ScrollView scroll;
     private LinearLayout manualPanel;
     private Button manualTab;
     private Button programTab;
     private Button faceTab;
+    private Button voiceTab;
+    private Button danceTab;
     private TextView status;
     private TextView statusDetail;
     private View statusDot;
@@ -101,15 +120,41 @@ public final class MainActivity extends Activity {
     private boolean handlingTouchClick;
     private Screen screen = Screen.REMOTE;
 
+    @Override protected void attachBaseContext(Context base) {
+        String device = base.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        String choice = base.getSharedPreferences("remote", MODE_PRIVATE).getString(LANGUAGE, device);
+        language = LANGUAGES.contains(choice) ? choice : "en";
+        Configuration override = new Configuration();
+        override.setLocale(Locale.forLanguageTag(language));
+        super.attachBaseContext(base.createConfigurationContext(override));
+    }
+
+    private void chooseLanguage(View anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor);
+        for (String code : LANGUAGES) {
+            Locale locale = Locale.forLanguageTag(code);
+            String name = locale.getDisplayLanguage(locale);
+            String label = name.substring(0, 1).toUpperCase(locale) + name.substring(1);
+            menu.getMenu().add(label).setCheckable(true).setChecked(code.equals(language))
+                    .setOnMenuItemClickListener(item -> {
+                        if (!code.equals(language)) {
+                            preferences.edit().putString(LANGUAGE, code).apply();
+                            recreate();
+                        }
+                        return true;
+                    });
+        }
+        menu.show();
+    }
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         preferences = getSharedPreferences("remote", MODE_PRIVATE);
         armsReversed = preferences.getBoolean(ARMS_REVERSED, true);
-        fast = preferences.getBoolean(MANUAL_FAST, true);
+        fast = preferences.getBoolean(MANUAL_FAST, false);
         FacePreset face = savedFace();
         robot = new RobotConnection(this, this::showState, face.action);
-        buildScreen(face);
-        playback = new ProgramPlayback(robot, new ProgramPlayback.Timer() {
+        ProgramPlayback.Timer timer = new ProgramPlayback.Timer() {
             @Override public void post(Runnable task, int durationMs) {
                 handler.postDelayed(task, durationMs);
             }
@@ -117,7 +162,9 @@ public final class MainActivity extends Activity {
             @Override public void remove(Runnable task) {
                 handler.removeCallbacks(task);
             }
-        }, programEditor);
+        };
+        buildScreen(face, timer);
+        playback = new ProgramPlayback(robot, timer, programEditor);
         showTab(saved == null ? Screen.REMOTE : Screen.restore(saved.getString(SCREEN)));
         showState(RobotConnection.State.IDLE, R.string.idle_detail, "BLE_ROBOT");
     }
@@ -130,15 +177,10 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void buildScreen(FacePreset initialFace) {
+    private void buildScreen(FacePreset initialFace, ProgramPlayback.Timer timer) {
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         getWindow().setDecorFitsSystemWindows(false);
-        getWindow().getInsetsController().setSystemBarsAppearance(
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                        | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                        | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
         root.setOnApplyWindowInsetsListener((view, windowInsets) -> {
             Insets insets = windowInsets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
             view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
@@ -151,7 +193,9 @@ public final class MainActivity extends Activity {
         FrameLayout scrollContent = new FrameLayout(this);
         scroll.addView(scrollContent, new FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
         LinearLayout page = column();
-        int width = Math.min(getResources().getConfiguration().screenWidthDp, 552);
+        int screenWidth = getResources().getConfiguration().screenWidthDp;
+        boolean wide = screenWidth >= 800;
+        int width = Math.min(screenWidth, wide ? 980 : 600);
         FrameLayout.LayoutParams pageSize = new FrameLayout.LayoutParams(dp(width), WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         scrollContent.addView(page, pageSize);
         page.setPadding(dp(16), dp(12), dp(16), dp(24));
@@ -162,11 +206,18 @@ public final class MainActivity extends Activity {
         icon.setBackground(shape(NAVY, 12));
         icon.setClipToOutline(true);
         header.addView(icon, new LinearLayout.LayoutParams(dp(42), dp(42)));
-        TextView title = text(getString(R.string.app_name), 29, INK, true);
+        TextView title = text(getString(R.string.app_name), wide ? 21 : 27, INK, true);
         LinearLayout.LayoutParams titleSize = new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1);
         titleSize.setMarginStart(dp(12));
         header.addView(title, titleSize);
-        addBlock(page, header, 0);
+        Button languages = button("🌐 " + language.toUpperCase(Locale.ROOT), NAVY, CONTROL, 15);
+        languages.setId(R.id.language);
+        languages.setContentDescription(getString(R.string.language));
+        languages.setOnClickListener(this::chooseLanguage);
+        LinearLayout.LayoutParams languageSize = new LinearLayout.LayoutParams(WRAP_CONTENT, dp(48));
+        languageSize.setMarginStart(dp(6));
+        languageSize.setMarginEnd(wide ? dp(10) : 0);
+        header.addView(languages, languageSize);
 
         LinearLayout connection = card(NAVY);
         LinearLayout connectionRow = row();
@@ -187,28 +238,50 @@ public final class MainActivity extends Activity {
         connection.addView(connectionRow);
         statusDetail = text("", 14, Color.rgb(220, 232, 247), false);
         addBlock(connection, statusDetail, 5);
-        addBlock(page, connection, 14);
+        if (wide) {
+            LinearLayout top = row();
+            top.addView(header, new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1.5f));
+            top.addView(connection, new LinearLayout.LayoutParams(0, WRAP_CONTENT, 2));
+            addBlock(page, top, 0);
+        } else {
+            addBlock(page, header, 0);
+            addBlock(page, connection, 12);
+        }
 
         manualTab = tab(R.id.manual_tab, R.string.manual_tab, Screen.REMOTE);
         programTab = tab(R.id.program_tab, R.string.program_tab, Screen.PROGRAM);
         faceTab = tab(R.id.face_tab, R.string.face_tab, Screen.FACE);
-        addBlock(page, controlRow(48, manualTab, programTab, faceTab), 12);
-        manualPanel = buildManualPanel();
+        voiceTab = tab(R.id.voice_tab, R.string.voice_tab, Screen.VOICE);
+        danceTab = tab(R.id.dance_tab, R.string.dance_tab, Screen.DANCE);
+        if (screenWidth < 480) {
+            addBlock(page, controlRow(48, manualTab, voiceTab, danceTab), 12);
+            addBlock(page, controlRow(48, faceTab, programTab), 6);
+        } else {
+            LinearLayout tabs = controlRow(50, manualTab, voiceTab, danceTab, faceTab, programTab);
+            ((LinearLayout.LayoutParams) programTab.getLayoutParams()).weight = 1.5f;
+            addBlock(page, tabs, 12);
+        }
+        manualPanel = buildManualPanel(wide);
         addBlock(page, manualPanel, 12);
         programEditor = new ProgramEditor(this, preferences, this::toggleProgram);
         addBlock(page, programEditor, 12);
         faceEditor = new FaceEditor(this, initialFace, this::showFace, this::addFaceToProgram);
         addBlock(page, faceEditor, 12);
+        voicePanel = new VoicePanel(this, wide);
+        addBlock(page, voicePanel, 12);
+        dancePanel = new DancePanel(this, wide, robot, timer);
+        addBlock(page, dancePanel, 12);
 
         LinearLayout.LayoutParams footerSize = new LinearLayout.LayoutParams(dp(width), WRAP_CONTENT);
         footerSize.gravity = Gravity.CENTER_HORIZONTAL;
         root.addView(programEditor.footer(), footerSize);
+        root.addView(dancePanel.footer, new LinearLayout.LayoutParams(footerSize));
         setContentView(root);
         root.requestApplyInsets();
     }
 
-    private LinearLayout buildManualPanel() {
-        LinearLayout panel = column();
+    private LinearLayout buildManualPanel(boolean wide) {
+        LinearLayout panel = wide ? row() : column();
         LinearLayout drive = card(CARD);
         LinearLayout driveTitle = row();
         TextView movementTitle = text(getString(R.string.drive), 22, INK, true);
@@ -249,7 +322,6 @@ public final class MainActivity extends Activity {
         TextView holdHint = text(getString(R.string.hold_hint), 13, MUTED, false);
         holdHint.setGravity(Gravity.CENTER);
         addBlock(drive, holdHint, 9);
-        addBlock(panel, drive, 0);
 
         LinearLayout arms = card(CARD);
         arms.addView(text(getString(R.string.arms_and_body), 22, INK, true));
@@ -257,8 +329,8 @@ public final class MainActivity extends Activity {
         Button close = motorButton(R.id.close_arms, R.string.close_arms, RobotProtocol.Action.CLOSE);
         Button raise = motorButton(R.id.raise_body, R.string.raise_body, RobotProtocol.Action.RAISE);
         Button lower = motorButton(R.id.lower_body, R.string.lower_body, RobotProtocol.Action.LOWER);
-        addBlock(arms, controlRow(54, open, close), 11);
-        addBlock(arms, controlRow(54, raise, lower), 7);
+        addBlock(arms, controlRow(wide ? 83 : 56, open, close), 11);
+        addBlock(arms, controlRow(wide ? 83 : 56, raise, lower), 7);
         Switch reverseArms = new Switch(this);
         reverseArms.setId(R.id.invert_arms);
         reverseArms.setText(R.string.invert_arms);
@@ -272,12 +344,22 @@ public final class MainActivity extends Activity {
             preferences.edit().putBoolean(ARMS_REVERSED, checked).apply();
         });
         addBlock(arms, reverseArms, 8);
-        addBlock(panel, arms, 12);
+        if (wide) {
+            panel.addView(drive, new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1));
+            LinearLayout.LayoutParams armsSize = new LinearLayout.LayoutParams(0, MATCH_PARENT, 1);
+            armsSize.setMarginStart(dp(12));
+            panel.addView(arms, armsSize);
+        } else {
+            addBlock(panel, drive, 0);
+            addBlock(panel, arms, 12);
+        }
         return panel;
     }
 
     private Button tab(int id, int label, Screen destination) {
-        Button tab = button(getString(label), NAVY, CONTROL, 14);
+        Button tab = button(getString(label), NAVY, CONTROL, 16);
+        tab.setMaxLines(1);
+        tab.setAutoSizeTextTypeUniformWithConfiguration(11, 16, 1, TypedValue.COMPLEX_UNIT_SP);
         tab.setId(id);
         tab.setOnClickListener(v -> showTab(destination));
         return tab;
@@ -291,12 +373,19 @@ public final class MainActivity extends Activity {
             if (screen == Screen.PROGRAM) {
                 playback.cancel();
             }
+            voicePanel.stop();
+            if (screen == Screen.DANCE) dancePanel.stop();
             scroll.scrollTo(0, 0);
         }
         screen = destination;
         styleSpeed(manualTab, screen == Screen.REMOTE);
         styleSpeed(programTab, screen == Screen.PROGRAM);
         styleSpeed(faceTab, screen == Screen.FACE);
+        styleSpeed(voiceTab, screen == Screen.VOICE);
+        styleSpeed(danceTab, screen == Screen.DANCE);
+        dancePanel.setVisibility(screen == Screen.DANCE ? View.VISIBLE : View.GONE);
+        dancePanel.footer.setVisibility(screen == Screen.DANCE ? View.VISIBLE : View.GONE);
+        voicePanel.setVisibility(screen == Screen.VOICE ? View.VISIBLE : View.GONE);
         manualPanel.setVisibility(screen == Screen.REMOTE ? View.VISIBLE : View.GONE);
         programEditor.setVisibility(screen == Screen.PROGRAM ? View.VISIBLE : View.GONE);
         programEditor.footer().setVisibility(screen == Screen.PROGRAM ? View.VISIBLE : View.GONE);
@@ -351,6 +440,7 @@ public final class MainActivity extends Activity {
         stopButton.setEnabled(ready);
         stopButton.setAlpha(ready ? 1f : .52f);
         programEditor.setConnected(ready);
+        dancePanel.setConnected(ready);
         faceEditor.setConnected(ready);
         if (ready) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -366,6 +456,7 @@ public final class MainActivity extends Activity {
             connectWithPermissions();
         } else {
             playback.cancel();
+            dancePanel.stop();
             robot.disconnect();
         }
     }
@@ -377,27 +468,45 @@ public final class MainActivity extends Activity {
         }
         if (!hasBluetoothPermissions()) {
             boolean alreadyAsked = preferences.getBoolean(PERMISSION_ASKED, false);
-            boolean canExplain = shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_SCAN)
-                    || shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT);
+            boolean canExplain = false;
+            for (String permission : SCAN_PERMISSIONS) {
+                canExplain |= shouldShowRequestPermissionRationale(permission);
+            }
             if (alreadyAsked && !canExplain) {
-                showState(RobotConnection.State.ERROR, R.string.permission_settings, "");
-                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
+                showState(RobotConnection.State.ERROR,
+                        LEGACY_SCAN ? R.string.location_settings : R.string.permission_settings, "");
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", getPackageName(), null)));
+                } catch (ActivityNotFoundException | SecurityException unavailable) {
+                    // Restricted profiles may block the Settings app.
+                }
             } else {
                 preferences.edit().putBoolean(PERMISSION_ASKED, true).apply();
-                requestPermissions(new String[] { Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT }, PERMISSION_REQUEST);
+                requestPermissions(SCAN_PERMISSIONS, PERMISSION_REQUEST);
             }
             return;
         }
         if (!robot.isBluetoothOn()) {
-            startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), BLUETOOTH_REQUEST);
+            try {
+                startActivityForResult(new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), BLUETOOTH_REQUEST);
+            } catch (ActivityNotFoundException | SecurityException unavailable) {
+                showState(RobotConnection.State.ERROR, R.string.bluetooth_off, "");
+            }
+            return;
+        }
+        if (LEGACY_SCAN && !getSystemService(LocationManager.class).isLocationEnabled()) {
+            showState(RobotConnection.State.ERROR, R.string.location_off, "");
             return;
         }
         robot.startScan();
     }
 
     private boolean hasBluetoothPermissions() {
-        return checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
-                && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED;
+        for (String permission : SCAN_PERMISSIONS) {
+            if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) return false;
+        }
+        return true;
     }
 
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
@@ -406,7 +515,8 @@ public final class MainActivity extends Activity {
             if (hasBluetoothPermissions()) {
                 connectWithPermissions();
             } else {
-                showState(RobotConnection.State.ERROR, R.string.permission_required, "");
+                showState(RobotConnection.State.ERROR,
+                        LEGACY_SCAN ? R.string.location_required : R.string.permission_required, "");
             }
         }
     }
@@ -429,6 +539,7 @@ public final class MainActivity extends Activity {
                 stopControl();
             }
             playback.cancel();
+            if (screen == Screen.DANCE) dancePanel.stop();
         }
     }
 
@@ -439,6 +550,8 @@ public final class MainActivity extends Activity {
 
     @Override protected void onStop() {
         super.onStop();
+        voicePanel.stop();
+        dancePanel.stop();
         clearPress();
         playback.cancel();
         robot.disconnect();
@@ -555,7 +668,11 @@ public final class MainActivity extends Activity {
         styleSpeed(fastButton, fast);
     }
 
-    private void styleSpeed(Button view, boolean selected) {
+    boolean isArmsReversed() {
+        return armsReversed;
+    }
+
+    void styleSpeed(Button view, boolean selected) {
         view.setSelected(selected);
         view.setTextColor(selected ? Color.WHITE : NAVY);
         view.setBackground(ripple(selected ? NAVY : CONTROL, 12));

@@ -1,5 +1,6 @@
 package app.robotremote;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static app.robotremote.RobotProtocol.Action;
@@ -48,7 +49,7 @@ final class ProgramPlayback {
         if (running || steps.isEmpty() || !output.isReady()) {
             return;
         }
-        program = List.copyOf(steps);
+        program = new ArrayList<>(steps);
         this.fast = fast;
         this.armsReversed = armsReversed;
         index = 0;
