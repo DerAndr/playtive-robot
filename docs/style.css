@@ -85,3 +85,15 @@ pre { overflow-wrap: anywhere; white-space: pre-wrap; background: #eaf0f6; paddi
   .hardware-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dance video { max-height: 580px; }
 }
+
+.videos {
+  display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.videos iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .65rem; background: var(--navy); }
+.videos .short iframe { aspect-ratio: 9 / 16; }
+.videos a { font-weight: 650; }
+@media (max-width: 900px) {
+  .videos { grid-template-columns: minmax(0, 1fr); }
+  .videos .short { width: min(100%, 360px); justify-self: center; }
+}
