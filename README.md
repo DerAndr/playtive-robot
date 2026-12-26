@@ -10,7 +10,7 @@ If you’re reading this on a computer, scan the code with your phone’s camera
 
 <a href="https://derandr.github.io/playtive-robot/start/"><img src="docs/start/setup-qr.png" width="185" height="185" alt="Scan to open the setup guide for parents"></a>
 
-[Print the one-page guide (PDF)](https://derandr.github.io/playtive-robot/start/parent-guide.pdf)
+[Print the parent guide (PDF, English / Deutsch)](https://derandr.github.io/playtive-robot/start/parent-guide.pdf)
 
 ## Downloads and project links
 
