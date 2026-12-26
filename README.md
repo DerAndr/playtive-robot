@@ -14,7 +14,7 @@ If you’re reading this on a computer, scan the code with your phone’s camera
 
 ## Downloads and project links
 
-[Download the multilingual APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk) · [Installation guide](RELEASE-NOTES.md) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
+[Get the latest Android app](https://derandr.github.io/playtive-robot/start/) · [Latest release](https://github.com/DerAndr/playtive-robot/releases/latest) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
 
 This independent project is an educational demonstration for people who want to experiment with a Playtive programmable robot.
 

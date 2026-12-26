@@ -7,6 +7,7 @@
   <meta name="description" content="Download Robot Remote, connect your Playtive robot to an Android phone or tablet and try your first move.">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="start.css">
+  <script defer src="latest.js"></script>
 </head>
 <body>
   <header class="bar">
@@ -24,8 +25,9 @@
           </div>
         </div>
         <p>Check that your Playtive robot has a <strong>B</strong> setting. You’ll need a phone or tablet with <strong>Android 11 or later</strong> and Bluetooth LE. No computer or account needed.</p>
-        <a class="primary" href="https://github.com/DerAndr/playtive-robot/releases/download/v1.13/Playtive-Robot-Remote-1.13.apk">Download Robot Remote</a>
-        <p class="info">Version 1.13 · 1.6 MB · English, German and Russian</p>
+        <a id="download" class="primary" href="https://github.com/DerAndr/playtive-robot/releases/latest">Download Robot Remote</a>
+        <p class="info" id="download-info" role="status">If GitHub opens, look under Assets and tap the file ending in .apk.</p>
+        <p class="info">English, German and Russian</p>
         <p class="info">An independent app from GitHub. It won’t run on an iPhone or iPad.</p>
       </div>
       <aside>
@@ -40,7 +42,7 @@
         <p>Tap the download button above. Open the file in <strong>Downloads</strong>, tap <strong>Install</strong>, then <strong>Open</strong>.</p>
         <details>
           <summary>Android won’t let me install it</summary>
-          <p>This app comes from outside Google Play. Only continue if you trust this project and the file is <strong>Playtive-Robot-Remote-1.13.apk</strong>.</p>
+          <p>This app comes from outside Google Play. Only continue if you trust this project and the file is <strong id="apk-name">the .apk from the latest release</strong>.</p>
           <p>If Android asks for permission, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> for the browser or file manager you used, then go back and tap <strong>Install</strong>. Turn that permission off again after installation.</p>
           <p>Keep Play Protect on. If offered a scan, let it finish. If it flags the app as harmful or a child profile blocks installation, stop. <a href="https://support.google.com/pixelphone/answer/7391672?hl=en">Google’s installation help</a></p>
         </details>
