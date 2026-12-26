@@ -1,0 +1,33 @@
+<resources>
+    <item type="id" name="connect" />
+    <item type="id" name="connection_status" />
+    <item type="id" name="forward" />
+    <item type="id" name="reverse" />
+    <item type="id" name="left" />
+    <item type="id" name="right" />
+    <item type="id" name="forward_left" />
+    <item type="id" name="forward_right" />
+    <item type="id" name="reverse_left" />
+    <item type="id" name="reverse_right" />
+    <item type="id" name="stop" />
+    <item type="id" name="slow" />
+    <item type="id" name="fast" />
+    <item type="id" name="open_arms" />
+    <item type="id" name="close_arms" />
+    <item type="id" name="raise_body" />
+    <item type="id" name="lower_body" />
+    <item type="id" name="invert_arms" />
+    <item type="id" name="manual_tab" />
+    <item type="id" name="program_tab" />
+    <item type="id" name="face_tab" />
+    <item type="id" name="face_preview" />
+    <item type="id" name="face_show" />
+    <item type="id" name="face_add" />
+    <item type="id" name="add_block" />
+    <item type="id" name="program_example" />
+    <item type="id" name="program_run" />
+    <item type="id" name="program_status" />
+    <item type="id" name="program_blocks" />
+    <item type="id" name="program_duration" />
+    <item type="id" name="program_block_menu" />
+</resources>

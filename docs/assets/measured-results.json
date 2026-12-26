@@ -1,0 +1,18 @@
+{
+  "distance_units": "mm",
+  "heading_units": "degrees",
+  "target_square_side_mm": 60,
+  "reference": "Camera-estimated pose after arm and torso gestures",
+  "runs": [
+    {
+      "run": 1,
+      "final_offset_mm": 4.7,
+      "final_heading_degrees": -2.9
+    },
+    {
+      "run": 2,
+      "final_offset_mm": 4.2,
+      "final_heading_degrees": 0.4
+    }
+  ]
+}

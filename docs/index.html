@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How a 2019 toy robot got a new Android remote, camera feedback, and a dance.">
+  <title>A second life for a toy robot | Playtive Robot Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top">Playtive Robot Remote</a>
+    <nav aria-label="Sections">
+      <a href="#rebuild">Rebuild</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#calibration">Calibration</a>
+      <a href="#dance">Dance</a>
+      <a href="#build">Build notes</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div>
+        <p class="eyebrow">A Christmas robot project</p>
+        <h1 id="main-title">A second life for a toy robot.</h1>
+        <p class="intro">A 2019 companion app led to an English Android remote, a visual block editor, and camera-guided motion.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/DerAndr/playtive-robot/releases/latest">Download the Android app</a>
+          <a class="secondary" href="#dance">Watch the dance</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/robot-portrait-corrected.jpg" alt="The restored Playtive toy robot facing the camera with its blue LED smile" width="1000" height="1250">
+        <figcaption>The working Playtive robot, photographed after the rebuild.</figcaption>
+      </figure>
+    </section>
+
+    <section id="rebuild" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">From the original app to the new controller</p>
+        <h2>Get it running.<br>Then make it easier to change.</h2>
+      </div>
+      <div class="two">
+        <article class="card">
+          <h3>The 2019 app</h3>
+          <p>Programmable Robot initially failed to run on my Google Pixel. I found the legacy APK locally and got the original app to launch after troubleshooting. Its working screens gave us a reference for the features we wanted to keep.</p>
+          <figure>
+            <img src="assets/legacy-pixel-launch.jpg" alt="The original Programmable Robot home screen running in landscape on the Google Pixel">
+            <figcaption>Legacy app launched on the Pixel during the replay.</figcaption>
+          </figure>
+          <p class="source"><a href="https://play.google.com/store/apps/details?id=com.ihunuo.hmrobot&amp;hl=en">Google Play listing</a> · Last updated August 13, 2019.</p>
+        </article>
+        <article class="card">
+          <h3>The rebuilt Android remote</h3>
+          <p>Bluetooth Low Energy controls the tracks, arms, torso and LED expressions. A sequence editor turns movement and pauses into blocks you can reorder and run.</p>
+          <div class="phones">
+            <figure><img src="assets/replay-remote.jpg" alt="English replay of the rebuilt Android remote with steering, arm and torso controls"><figcaption>Manual control</figcaption></figure>
+            <figure><img src="assets/replay-sequence.jpg" alt="English replay of three editable motion blocks in the Android program editor"><figcaption>Visual sequence</figcaption></figure>
+          </div>
+          <p class="source">English screenshots from a separate replay build of the app.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hardware" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">The hardware</p>
+        <h2>A toy that was worth keeping.</h2>
+      </div>
+      <div class="two hardware">
+        <figure class="card">
+          <img src="assets/box-front-and-back.jpg" alt="Front and upright back of the original Playtive programmable robot packaging">
+          <figcaption>Original Playtive box, front and back.</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="assets/robot-disassembled.jpg" alt="Tracks, shell and mechanical parts in the opened robot box">
+          <figcaption>The robot in pieces. This rebuild kept the existing controller and mechanics.</figcaption>
+        </figure>
+      </div>
+      <details class="hardware-details">
+        <summary>More photographs of the robot</summary>
+        <div class="hardware-gallery">
+          <figure><img src="assets/robot-led-front.jpg" alt="Front view of the robot with its LED eyes lit"><figcaption>LED face</figcaption></figure>
+          <figure><img src="assets/robot-led-full.jpg" alt="The entire robot from the front on a wooden floor"><figcaption>Tracks and arms</figcaption></figure>
+          <figure><img src="assets/robot-three-quarter.jpg" alt="Three-quarter view of the blue and white tracked robot"><figcaption>Side profile</figcaption></figure>
+          <figure><img src="assets/robot-controller-detail.jpg" alt="Exposed wiring and circuit board in the original robot body"><figcaption>Original controller</figcaption></figure>
+        </div>
+      </details>
+    </section>
+    <section id="calibration" class="section calibration">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">From timed turns to camera feedback</p>
+          <h2>The same command could turn the robot by different amounts.</h2>
+          <p>A ruler helped measure forward travel. Two isolated turns of about 2.60 seconds measured roughly 81° and 88–89°. That variation made an accurate return difficult with timing alone.</p>
+        </div>
+        <div class="measurement-photos">
+          <figure><img src="assets/ruler-calibration.jpg" alt="The robot beside a ruler on the floor"><figcaption>Ruler test for forward travel.</figcaption></figure>
+          <figure><img src="assets/marked-heading-check.jpg" alt="Overhead photo with green and red lines for reference and measured heading"><figcaption>Reference and measured headings during a route test.</figcaption></figure>
+          <figure><img src="assets/live-calibration-setup.jpg" alt="Pixel on a tall stand over the robot with its marker and the computer alongside"><figcaption>The actual live calibration setup.</figcaption></figure>
+        </div>
+        <div class="mechanism" aria-label="Calibration data flow">
+          <div><strong>Pixel on a tripod</strong><span>Camera sees the printed marker</span></div>
+          <div><strong>Computer over USB</strong><span>Estimates position and heading</span></div>
+          <div><strong>Robot over Bluetooth</strong><span>Moves, stops and gets measured again</span></div>
+        </div>
+        <div class="two evidence">
+          <figure class="card">
+            <img src="assets/calibration-results.jpg" alt="Measured trajectories and final return points after arm and torso movements">
+            <figcaption>Camera tracking after each command on a 60 mm square.</figcaption>
+          </figure>
+          <article class="card result">
+            <h3>Return to start</h3>
+            <p class="numbers">4.7 mm <span>and</span> 4.2 mm</p>
+            <p>Camera-estimated offsets at the end of two runs, after arm and torso movements. These values describe this robot, floor and camera setup.</p>
+            <div class="actions">
+              <a class="secondary" href="assets/marker-40mm.pdf">Printable marker</a>
+              <a class="secondary" href="assets/measured-results.json">Run data</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dance" class="section wrap dance">
+      <div>
+        <p class="eyebrow">A Question and a Bow</p>
+        <h2>What would you dance with two tracks and those arms?</h2>
+        <p>I asked GPT for a dance that could communicate through movement. It chose a look left and right, a small approach and retreat, open arms, and a bow.</p>
+        <p>The dance is now an 18.6-second, 21-block preset in version 1.11. The filmed performance used camera feedback. The Android preset plays a timed version from the editor.</p>
+        <a class="secondary" href="assets/dance-commands.json">Download the timed commands</a>
+      </div>
+      <figure>
+        <video controls playsinline preload="metadata" poster="assets/front-dance-poster.jpg" width="720" height="1280">
+          <source src="assets/front-view-dance.mp4" type="video/mp4">
+          <a href="assets/front-view-dance.mp4">Watch the front-view dance</a>
+        </video>
+        <figcaption>Front-view recording, played at real speed. <a href="assets/question-and-bow.mp4">Overhead choreography take</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section id="build" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">Reproduce the setup</p>
+        <h2>Two Android apps and a local controller.</h2>
+        <p><strong>Workflow:</strong> In Codex, Astra 6.3 planned the work, the Lunas wrote the code and Sol reviewed it.</p>
+        <p>The English Android remote requires Android 12 or later and Bluetooth LE. This independent project is an educational technology demonstration.</p><p><a href="https://github.com/DerAndr/playtive-robot">Source code and build instructions</a></p>
+      </div>
+      <div class="two">
+        <article class="card">
+          <h3>Build and connect</h3>
+          <p>Build the Android remote and calibration companion with Android SDK 36 and JDK 17. Put the toy in mode B and connect to BLE_ROBOT from the remote.</p>
+          <pre><code>cd android-remote
+./gradlew :app:assembleDebug</code></pre>
+          <p>Open the calibration companion on a fixed Pixel with USB debugging enabled. The supplied marker is 40 mm across.</p>
+          <pre><code>cd calibration-tools
+python -m pip install -r requirements.txt
+python calibrate.py inspect
+python calibrate.py square --side-mm 60</code></pre>
+        </article>
+        <article class="card">
+          <h3>Example prompts</h3>
+          <ul class="prompts">
+            <li>“Identify the original APK and check why it will not open on this Pixel.”</li>
+            <li>“Build a Bluetooth controller with editable movement blocks and a Run button.”</li>
+            <li>“Use a printed marker and camera feedback to get the robot back to its starting pose.”</li>
+            <li>“Express curiosity and a greeting as a short dance and save it as a preset.”</li>
+          </ul>
+          <p class="source">Representative prompts, rewritten in English for the walkthrough.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap page-footer">
+    <p>Give an old toy a second chance. Merry Christmas and Happy New Year!</p>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
