@@ -1,54 +1,64 @@
 # Playtive Robot Remote
 
-An independent Android controller for a Playtive programmable toy robot. This project grew out of getting a 2019 companion app running on a Google Pixel and then building a controller we could change.
+My kid got a Playtive robot as a gift. Its 2019 Android app wouldn’t run on my Pixel. With Codex, I got the original app working, then built a Bluetooth remote that lets my kid program the robot with blocks.
 
+[Download the English APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.11/Playtive-Robot-Remote-1.11-English.apk) · [Installation guide](RELEASE-NOTES.md) · [Watch the demos](https://derandr.github.io/playtive-robot/#four-panel) · [Example prompts](docs/prompts.md)
 
-**Educational technology demonstration.** This is an independent project intended for learning and experimentation with a Playtive programmable robot.
+This independent project is an educational demonstration for people who want to experiment with a Playtive programmable robot.
 
-In Codex, **Astra 6.3** planned the work, the **Lunas** wrote the code and **Sol** reviewed it.
+## Try the remote
 
+You’ll need an Android phone running Android 12 or later with Bluetooth Low Energy. The phone handles everyday control on its own.
 
-## Android remote
+1. Install the signed APK and set the robot’s switch to **B**.
+2. Open **Robot Remote**, tap **Connect** and allow access to nearby devices. The robot advertises as `BLE_ROBOT`.
+3. On **Remote**, drive the robot, open its arms or raise its torso. On **Face**, choose an LED expression.
+4. On **Program**, add blocks, drag them into order and tap **Run**. Start with **Circle & Arms** or **A Question and a Bow**.
 
-The remote controls movement, turning, arms, torso and LED expressions over Bluetooth Low Energy. The program editor lets you assemble timed blocks, drag them into order and run the sequence. **Circle & Arms** and **A Question and a Bow** are built-in examples.
+The [dance](https://derandr.github.io/playtive-robot/#dance) started with a question. If GPT had this robot’s body and could communicate only through dance, how would it show another species who it was? The robot looks around, comes closer, backs up a little and bows. You can edit all [21 blocks](docs/assets/dance-commands.json). The preset runs at speed 2 for 18.6 seconds using fixed timings.
 
-[Download the signed English APK](https://github.com/DerAndr/playtive-robot/releases/latest) and see the [Android installation instructions](RELEASE-NOTES.md). The release requires Android 12 or later and Bluetooth Low Energy.
+## How the robot found its way back
 
-Set the toy to mode B, open the remote, and connect to BLE_ROBOT. The Android project requires Android SDK 36 and JDK 17. To build the debug app from the android-remote directory:
+Two turns of the same duration gave different results. I put a Pixel on a tripod and attached a printed ArUco marker to the robot. The phone sent images to a computer over USB. OpenCV estimated the robot’s position and heading after each move so the controller could adjust the next command.
 
-    ./gradlew :app:assembleDebug
+On two runs around a 60 mm square, the camera measured final offsets of **4.7 mm** and **4.2 mm** after the arm and torso movements. These figures describe this robot, floor and camera setup. [See the setup](https://derandr.github.io/playtive-robot/#calibration) or [inspect the measurements](docs/assets/measured-results.json).
 
-The app resources and program editor are in English. The debug build uses the development package required by the calibration scripts.
+## Build the remote and repeat the camera experiment
 
-The Android dance preset is a timed reconstruction of the filmed choreography. It runs locally on the phone at speed 2 and lasts 18.6 seconds.
+Use JDK 17 and Android SDK 36. For the remote alone, build the first project. For the full camera demo, install both debug builds. The `circle_and_arms.py` script reads the arm direction setting from the debug remote (`app.robotremote`). The signed release uses a different package ID.
 
-## Camera calibration
+From the repository root, run these commands. On Windows, use `.\gradlew.bat` in place of `./gradlew`.
 
-The camera experiment is a separate Android app plus a small Python controller on the computer. Put the Pixel on a fixed tripod, connect it via USB, grant camera and Bluetooth access, and place the supplied 40 mm marker flat on the robot with the arrow facing forward.
+```sh
+cd android-remote
+./gradlew :app:assembleDebug
+cd ../camera-companion
+./gradlew :app:assembleDebug
+cd ..
+```
 
-Build the second debug app from the camera-companion directory:
+1. Install the debug apps with Android Studio or ADB. Open the debug remote, allow nearby devices and check **Swap arm directions**. Toggle it once and back to save your choice before the first full demo.
+2. Print the [40 mm marker](docs/assets/marker-40mm.pdf) at actual size. Fix it flat on the robot with the arrow pointing forward. Set the robot to **B**.
+3. Mount the phone above the route. Enable USB debugging, connect the phone to your computer and authorize it. Make sure `adb` is on your PATH and one USB device is connected.
+4. Open **Robot Calibration** and grant camera and nearby-device permissions. Keep the marker visible throughout the route.
 
-    ./gradlew :app:assembleDebug
+From the repository root, install the Python dependencies and check the marker while the robot is stationary.
 
-Install both debug apps with Android Studio or ADB. Open the **Robot Calibration** companion and allow its camera and nearby-device permissions. On the computer, with ADB on your PATH and one USB Android device connected:
+```sh
+cd calibration-tools
+python -m pip install -r requirements.txt
+python calibrate.py inspect
+```
 
-    cd calibration-tools
-    python -m pip install -r requirements.txt
-    python calibrate.py inspect
-    python calibrate.py square --side-mm 60
-    python circle_and_arms.py --runs 2 --torso
+Once the marker is detected and the floor is clear, choose a motion test. The first command drives a square. The second runs the route twice and adds arm and torso movements. Tap **Stop** in the companion to disarm the controller.
 
-The phone captures frames and sends short Bluetooth commands. The Python controller uses OpenCV to locate the marker, estimates planar position and heading, and adjusts subsequent pulses. A stop command follows each movement. The stationary marker preview is checked before motion starts. Press **Stop** in the companion to disarm it.
+```sh
+python calibrate.py square --side-mm 60
+python circle_and_arms.py --runs 2 --torso
+```
 
-In two documented 60 mm square runs with arm and torso gestures, the camera-estimated final offsets were 4.7 mm and 4.2 mm. These measurements describe this toy, floor and camera setup.
+## Project background
 
-## Original app and replay evidence
+The [original Programmable Robot listing](https://play.google.com/store/apps/details?id=com.ihunuo.hmrobot&hl=en) showed a last update of August 13, 2019. The copy I inspected reported version 1.0.2 and target API 28. The English screenshots in the [walkthrough](https://derandr.github.io/playtive-robot/) come from a separate replay build. This repository distributes the new controller only.
 
-The original Play Store app is **Programmable Robot**, package com.ihunuo.hmrobot. Its listing shows August 13, 2019 as the last update. A locally inspected copy reported version 1.0.2 and target API 28. The rebuilt controller is an independent app. English controller screenshots are from a separate replay build.
-
-- [Original listing on Google Play](https://play.google.com/store/apps/details?id=com.ihunuo.hmrobot&hl=en)
-- [Technical walkthrough and dance video](https://derandr.github.io/playtive-robot/)
-- [Example prompts](docs/prompts.md)
-- [Dance commands](docs/assets/dance-commands.json)
-
-The walkthrough source is in [docs](docs/) and can also be opened locally.
+In Codex, Astra 6.3 planned the work, the Lunas wrote the code and Sol reviewed it.

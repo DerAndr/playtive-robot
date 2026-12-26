@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How a 2019 toy robot got a new Android remote, camera feedback, and a dance.">
+  <meta name="description" content="How I used Codex to get a toy robot’s 2019 app running and build a Bluetooth remote my kid could program.">
   <title>A second life for a toy robot | Playtive Robot Remote</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,7 +24,7 @@
       <div>
         <p class="eyebrow">A Christmas robot project</p>
         <h1 id="main-title">A second life for a toy robot.</h1>
-        <p class="intro">A 2019 companion app led to an English Android remote, a visual block editor, and camera-guided motion.</p>
+        <p class="intro">My kid’s robot came with a 2019 app that wouldn’t run on my Pixel. With Codex, I got it working and built a new remote my kid could program with blocks.</p>
         <div class="actions">
           <a class="primary" href="https://github.com/DerAndr/playtive-robot/releases/latest">Download the Android app</a>
           <a class="secondary" href="#dance">Watch the dance</a>
@@ -32,28 +32,28 @@
       </div>
       <figure class="hero-photo">
         <img src="assets/robot-portrait-corrected.jpg" alt="The restored Playtive toy robot facing the camera with its blue LED smile" width="1000" height="1250">
-        <figcaption>The working Playtive robot, photographed after the rebuild.</figcaption>
+        <figcaption>The Playtive robot showing a smile on its LED display.</figcaption>
       </figure>
     </section>
 
     <section id="rebuild" class="section wrap">
       <div class="section-heading">
-        <p class="eyebrow">From the original app to the new controller</p>
-        <h2>Get it running.<br>Then make it easier to change.</h2>
+        <p class="eyebrow">The Android app</p>
+        <h2>From the old app to a programmable remote</h2>
       </div>
       <div class="two">
         <article class="card">
           <h3>The 2019 app</h3>
-          <p>Programmable Robot initially failed to run on my Google Pixel. I found the legacy APK locally and got the original app to launch after troubleshooting. Its working screens gave us a reference for the features we wanted to keep.</p>
+          <p>I found a copy of Programmable Robot and got it running on my Pixel. With the original controls in front of me, I could decide what to keep in the new app.</p>
           <figure>
             <img src="assets/legacy-pixel-launch.jpg" alt="The original Programmable Robot home screen running in landscape on the Google Pixel">
-            <figcaption>Legacy app launched on the Pixel during the replay.</figcaption>
+            <figcaption>The original app running on the Pixel during the replay.</figcaption>
           </figure>
           <p class="source"><a href="https://play.google.com/store/apps/details?id=com.ihunuo.hmrobot&amp;hl=en">Google Play listing</a> · Last updated August 13, 2019.</p>
         </article>
         <article class="card">
           <h3>The rebuilt Android remote</h3>
-          <p>Bluetooth Low Energy controls the tracks, arms, torso and LED expressions. A sequence editor turns movement and pauses into blocks you can reorder and run.</p>
+          <p>The new remote uses Bluetooth Low Energy to control the tracks, arms, torso and LED face. My kid can drag blocks into order, set how long each move lasts and run the sequence with one tap.</p>
           <div class="phones">
             <figure><img src="assets/replay-remote.jpg" alt="English replay of the rebuilt Android remote with steering, arm and torso controls"><figcaption>Manual control</figcaption></figure>
             <figure><img src="assets/replay-sequence.jpg" alt="English replay of three editable motion blocks in the Android program editor"><figcaption>Visual sequence</figcaption></figure>
@@ -92,18 +92,18 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">From timed turns to camera feedback</p>
-          <h2>The same command could turn the robot by different amounts.</h2>
-          <p>A ruler helped measure forward travel. Two isolated turns of about 2.60 seconds measured roughly 81° and 88–89°. That variation made an accurate return difficult with timing alone.</p>
+          <h2>Why the robot kept missing its starting point</h2>
+          <p>I measured straight runs with a ruler. Then I timed two right turns at 2.6 seconds each. One came out at about 81°, the other at 88–89°. I needed a way to check the robot’s direction after each move.</p>
         </div>
         <div class="measurement-photos">
           <figure><img src="assets/ruler-calibration.jpg" alt="The robot beside a ruler on the floor"><figcaption>Ruler test for forward travel.</figcaption></figure>
           <figure><img src="assets/marked-heading-check.jpg" alt="Overhead photo with green and red lines for reference and measured heading"><figcaption>Reference and measured headings during a route test.</figcaption></figure>
-          <figure><img src="assets/live-calibration-setup.jpg" alt="Pixel on a tall stand over the robot with its marker and the computer alongside"><figcaption>The actual live calibration setup.</figcaption></figure>
+          <figure><img src="assets/live-calibration-setup.jpg" alt="Pixel on a tall stand over the robot with its marker and the computer alongside"><figcaption>The Pixel tracks an ArUco marker on the robot’s head.</figcaption></figure>
         </div>
         <div class="mechanism" aria-label="Calibration data flow">
-          <div><strong>Pixel on a tripod</strong><span>Camera sees the printed marker</span></div>
-          <div><strong>Computer over USB</strong><span>Estimates position and heading</span></div>
-          <div><strong>Robot over Bluetooth</strong><span>Moves, stops and gets measured again</span></div>
+          <div><strong>Pixel on a tripod</strong><span>Sends camera frames over USB</span></div>
+          <div><strong>Computer over USB</strong><span>OpenCV measures position and heading</span></div>
+          <div><strong>Robot over Bluetooth</strong><span>Follows the next corrected command</span></div>
         </div>
         <div class="two evidence">
           <figure class="card">
@@ -128,8 +128,8 @@
         <p class="eyebrow">A Question and a Bow</p>
         <h2>How would you introduce yourself through dance?</h2>
         <p>While Codex was running the calibration, I asked GPT to imagine it had this robot’s body. How would it express its personality to another species if it could only dance?</p>
-        <p>The robot looks around, comes closer, then backs up a little before opening its arms and bowing. I like that small step back. It feels curious, but it gives you room.</p>
-        <p>The dance is now an 18.6-second, 21-block preset in version 1.11. The filmed performance used camera feedback. The Android preset plays a timed version from the editor.</p>
+        <p>The robot looks around, comes closer, then backs up a little before opening its arms and bowing. I like that little step back. It’s as if the robot is curious about you and wants to give you some room.</p>
+        <p>For the filmed dance, the camera helped guide the robot. In version 1.11, you can run the same choreography as 21 timed blocks in the editor. It takes 18.6 seconds, and you can change any move.</p>
         <a class="secondary" href="assets/dance-commands.json">Download the timed commands</a>
       </div>
       <figure>
@@ -137,13 +137,13 @@
           <source src="assets/front-view-dance.mp4" type="video/mp4">
           <a href="assets/front-view-dance.mp4">Watch the front-view dance</a>
         </video>
-        <figcaption>Front-view recording, played at real speed. <a href="assets/question-and-bow.mp4">Overhead choreography take</a>.</figcaption>
+        <figcaption>Front-view recording, played at real speed. <a href="assets/question-and-bow.mp4">Watch from above</a>.</figcaption>
       </figure>
     </section>
 
     <section id="four-panel" class="section wrap">
       <div class="section-heading">
-        <h2>Four movements in one view</h2>
+        <h2>Four moves, side by side</h2>
       </div>
       <video controls playsinline preload="metadata" poster="assets/four-panel-poster.jpg" width="1080" height="1080" style="display:block;width:100%;max-width:640px;height:auto">
         <source src="assets/four-panel-parallel.mp4" type="video/mp4">
@@ -159,21 +159,25 @@
     <section id="build" class="section wrap">
       <div class="section-heading">
         <p class="eyebrow">Reproduce the setup</p>
-        <h2>Two Android apps and a local controller.</h2>
-        <p><strong>Workflow:</strong> In Codex, Astra 6.3 planned the work, the Lunas wrote the code and Sol reviewed it.</p>
-        <p>The English Android remote requires Android 12 or later and Bluetooth LE. This independent project is an educational technology demonstration.</p><p><a href="https://github.com/DerAndr/playtive-robot">Source code and build instructions</a></p>
+        <h2>Try the remote or repeat the camera experiment</h2>
+        <p>In Codex, Astra 6.3 planned the work, the Lunas wrote the code and Sol reviewed it.</p>
+        <p>For everyday play, the English APK needs only an Android 12 or newer phone with Bluetooth LE. This independent project is an educational demonstration.</p><p><a href="https://github.com/DerAndr/playtive-robot">Source code and build instructions</a></p>
       </div>
       <div class="two">
         <article class="card">
-          <h3>Build and connect</h3>
-          <p>Build the Android remote and calibration companion with Android SDK 36 and JDK 17. Put the toy in mode B and connect to BLE_ROBOT from the remote.</p>
+          <h3>Camera setup</h3>
+          <p>The full camera demo uses two debug apps and a computer. Build both projects with Android SDK 36 and JDK 17, starting at the repository root.</p>
           <pre><code>cd android-remote
-./gradlew :app:assembleDebug</code></pre>
-          <p>Open the calibration companion on a fixed Pixel with USB debugging enabled. The supplied marker is 40 mm across.</p>
+./gradlew :app:assembleDebug
+cd ../camera-companion
+./gradlew :app:assembleDebug
+cd ..</code></pre>
+          <p>Install both builds and follow the <a href="https://github.com/DerAndr/playtive-robot#build-the-remote-and-repeat-the-camera-experiment">setup instructions</a>. Attach the 40 mm marker, open Robot Calibration and check that the camera can see the marker.</p>
           <pre><code>cd calibration-tools
 python -m pip install -r requirements.txt
-python calibrate.py inspect
-python calibrate.py square --side-mm 60</code></pre>
+python calibrate.py inspect</code></pre>
+          <p>Once the marker is detected, clear the floor around the robot. This command starts two runs with arm and torso movements.</p>
+          <pre><code>python circle_and_arms.py --runs 2 --torso</code></pre>
         </article>
         <article class="card">
           <h3>Example prompts</h3>

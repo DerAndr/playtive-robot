@@ -1,21 +1,29 @@
-# Version 1.11 · English demo
+# Robot Remote 1.11 · English edition
 
-The English Android remote builds from the source in android-remote. It includes Bluetooth Low Energy steering, arm and torso control, LED face presets, a visual sequence editor, and the timed A Question and a Bow dance preset.
+[Download the signed APK](https://github.com/DerAndr/playtive-robot/releases/download/v1.11/Playtive-Robot-Remote-1.11-English.apk) · [Release files and SHA-256 checksum](https://github.com/DerAndr/playtive-robot/releases/tag/v1.11)
+
+You’ll need Android 12 (API 31) or later and Bluetooth Low Energy. The phone controls the robot directly. The optional [camera experiment](README.md#build-the-remote-and-repeat-the-camera-experiment) uses separate debug builds and a computer.
 
 ## Install on Android
 
-1. On the GitHub release page, expand **Assets** and download `Playtive-Robot-Remote-1.11-English.apk` on your phone. The `.sha256` file is provided for optional integrity checking.
-2. Open the downloaded APK. Android may ask you to allow app installation from the browser or file manager that opened it. Follow the Android and Play Protect prompts for the installation.
-3. Open **Robot Remote**. For hardware control, switch the robot to mode B, tap **Connect**, and grant **Nearby devices** access when prompted.
+1. Download `Playtive-Robot-Remote-1.11-English.apk` on your phone. You can also find it under **Assets** on the release page.
+2. Open the APK and follow the Android installer and Play Protect prompts. Android may ask for permission to install apps from your browser or file manager.
+3. Switch the robot to **B**. Open **Robot Remote**, tap **Connect** and grant **Nearby devices** access when prompted.
 
-The APK requires Android 12 (API 31) or later and Bluetooth Low Energy. The English release has the package ID `io.github.derandr.playtiverobot` and installs alongside the original Playtive app and earlier development builds. A computer, USB cable, and camera are unnecessary for everyday Bluetooth control.
+The release package is `io.github.derandr.playtiverobot`. It can sit alongside the original Playtive app and the development builds.
 
-The signed APK was downloaded in Chrome and installed through the Android package installer on a Pixel 9 Pro XL running Android 17. The installed APK matched the release checksum. The English interface opened and loaded the 21-block dance preset. This installation check did not connect to or move the robot.
+## Try a program
 
-Android's developer verification requirements depend on the device and region. See the [official Android developer verification guide](https://developer.android.com/developer-verification) for rollout details.
+Open **Program** and select **A Question and a Bow** to see how the 21 blocks fit together. Change a duration or reorder the moves. When the robot has room to move, tap **Run**.
 
-## Build
+## Installation test
 
-Run `./gradlew :app:assembleRelease` in `android-remote` with JDK 17 and Android SDK 36. The downloadable APK is a separately signed release build. Future updates to this package use the same release signing key.
+I downloaded the signed APK in Chrome and installed it on a Pixel 9 Pro XL running Android 17. The installed APK matched the release checksum. I verified that the English interface opened and loaded the dance preset. This check covered installation and the editor only.
 
-This is an independent educational technology demonstration. It is intended for learning and experimentation with the Playtive programmable robot. The original 2019 vendor APK is outside this project.
+Android developer verification requirements vary by device and region. See the [Android developer verification guide](https://developer.android.com/developer-verification).
+
+## Build from source
+
+With JDK 17 and Android SDK 36 installed, run `./gradlew :app:assembleRelease` from `android-remote`. The published APK is signed separately with the project’s release key.
+
+This independent app is an educational demonstration for people experimenting with the Playtive programmable robot.
