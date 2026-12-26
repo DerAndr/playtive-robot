@@ -2,6 +2,14 @@
 
 My kid got a Playtive robot as a gift. Its 2019 Android app wouldn’t run on my Pixel. With Codex, I got the original app working, then built a Bluetooth remote that lets my kid program the robot with blocks.
 
+## Watch on YouTube
+
+<p>
+  <a href="https://youtu.be/96Pru82UlwY"><img src="docs/assets/youtube-robot-story.jpg" width="75%" alt="Watch How I Rebuilt My Son’s Robot App With Codex on YouTube"></a><a href="https://www.youtube.com/shorts/5iKBnXJ6FOE"><img src="docs/assets/youtube-robot-dance.jpg" width="24%" alt="Watch the robot dance from the front and above on YouTube Shorts"></a>
+</p>
+
+[The full story — rebuilding the app with Codex](https://youtu.be/96Pru82UlwY) · [The dance — A Question and a Bow](https://www.youtube.com/shorts/5iKBnXJ6FOE)
+
 ## Setting up the robot for your child?
 
 **[Open the step-by-step guide on your Android phone or tablet](https://derandr.github.io/playtive-robot/start/)**
