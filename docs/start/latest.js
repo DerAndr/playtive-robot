@@ -31,7 +31,9 @@
           !/\.apk$/i.test(url.pathname)) return;
 
       const version = release.tag_name.replace(/^v(?=\d)/i, '');
-      const size = (apk.size / 1e6).toFixed(1);
+      const size = (apk.size / 1e6).toLocaleString(document.documentElement.lang, {
+        minimumFractionDigits: 1, maximumFractionDigits: 1
+      });
       status.textContent = `Version ${version} · ${size} MB`;
       filename.textContent = apk.name;
       button.href = url.href;
